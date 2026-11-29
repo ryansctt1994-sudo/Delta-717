@@ -1,0 +1,216 @@
+{
+  "campaign": "D717-FORENSIC-001",
+  "date": "2026-11-28",
+  "status": "CANDIDATE_UNRATIFIED",
+  "authority": "HOLD",
+  "provenance": "Structured transcription of fresh local console output; not a signed machine attestation.",
+  "archive_sha256": "1656e2427ae4ae684b4aa5c7be6a16da4534e77bfa20f28d5b1bd958ea97c324",
+  "environment": {
+    "python": "3.13.5",
+    "cryptography": "46.0.4",
+    "numpy": "2.3.5"
+  },
+  "a717_original": {
+    "command": "python run_demo.py",
+    "exit": 0,
+    "all_negative_tests_rejected": true,
+    "anchor_head_verified": true,
+    "chronicle_signed_chain_verified": true,
+    "happy_path_replay_verified_by_promotion": true,
+    "promotion_status": "eligible",
+    "tests": [
+      {
+        "id": "MT-01",
+        "rejected": true,
+        "error": "missing_semantic_receipt"
+      },
+      {
+        "id": "MT-02",
+        "rejected": true,
+        "error": "missing_authority_receipt"
+      },
+      {
+        "id": "MT-03",
+        "rejected": true,
+        "error": "missing_evidence_receipt"
+      },
+      {
+        "id": "MT-04",
+        "rejected": true,
+        "error": "missing_replay_receipt"
+      },
+      {
+        "id": "MT-05",
+        "rejected": true,
+        "error": "missing_chronicle_preimage"
+      },
+      {
+        "id": "MT-06",
+        "rejected": true,
+        "error": "proposal_rejected"
+      },
+      {
+        "id": "MT-07",
+        "rejected": true,
+        "error": "transition_id_mismatch"
+      },
+      {
+        "id": "MT-08",
+        "rejected": true,
+        "error": "lease_not_live"
+      },
+      {
+        "id": "MT-09",
+        "rejected": true,
+        "error": "receipt_signature_invalid,missing_chronicle_event:postimage_logged,missing_chronicle_event:preimage_logged,missing_chronicle_event:proposal_minted,receipt_event_hash_not_in_chronicle:proposal_event_hash,receipt_event_hash_not_in_chronicle:preimage_event_hash,receipt_event_hash_not_in_chronicle:postimage_event_hash,no_postimage_for_replay"
+      },
+      {
+        "id": "MT-10",
+        "rejected": true
+      },
+      {
+        "id": "MT-11",
+        "rejected": true,
+        "error": "replay_postimage_hash_mismatch,replay_content_hash_mismatch",
+        "caught_by_independent_replay": true
+      },
+      {
+        "id": "MT-12",
+        "rejected": true,
+        "hash_only_check_passes": true,
+        "signature_check_passes": false
+      }
+    ]
+  },
+  "a717_expanded": {
+    "command": "PYTHONPATH=work/weaver_a717_disk_replay_v03_signed_anchored python probe_a717.py",
+    "exit": 1,
+    "scope": "Archived prototype; proposed hardened requirements",
+    "results": [
+      {
+        "id": "truthy-semantic_receipt",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "malformed string should not authorize; file_exists=True"
+      },
+      {
+        "id": "truthy-authority_receipt",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "malformed string should not authorize; file_exists=True"
+      },
+      {
+        "id": "truthy-evidence_receipt",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "malformed string should not authorize; file_exists=True"
+      },
+      {
+        "id": "truthy-replay_receipt",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "malformed string should not authorize; file_exists=True"
+      },
+      {
+        "id": "truthy-weaver_authorized",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "malformed string should not authorize; file_exists=True"
+      },
+      {
+        "id": "truthy-lease_live",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "malformed string should not authorize; file_exists=True"
+      },
+      {
+        "id": "truthy-chronicle_preimage_logged",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "malformed string should not authorize; file_exists=True"
+      },
+      {
+        "id": "truthy-proposal_not_rejected",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "malformed string should not authorize; file_exists=True"
+      },
+      {
+        "id": "reused-transition-id",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "one-shot transition policy probe; same binding reused after deletion"
+      },
+      {
+        "id": "unsigned-unanchored-promotion",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "signed_chain_+_receipt_signature_+_anchor_+_independent_replay_rederivation"
+      },
+      {
+        "id": "signed-event-role-substitution",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "signed_chain_+_receipt_signature_+_anchor_+_independent_replay_rederivation"
+      },
+      {
+        "id": "replay-path-confinement",
+        "observed": true,
+        "expected": false,
+        "outcome": "FAIL",
+        "detail": "sibling exists=True"
+      }
+    ]
+  },
+  "other_checks": [
+    {
+      "id": "a717-manifest",
+      "exit": 0,
+      "matched": 11,
+      "total": 11
+    },
+    {
+      "id": "zorel-manifest",
+      "exit": 0,
+      "matched": 8,
+      "total": 8
+    },
+    {
+      "id": "zorel-compileall",
+      "exit": 0
+    },
+    {
+      "id": "zorel-shell-syntax",
+      "exit": 0
+    },
+    {
+      "id": "rust-reconstruction",
+      "exit": 127,
+      "status": "BLOCKED",
+      "reason": "cargo: command not found"
+    },
+    {
+      "id": "delta-legacy",
+      "exit": 1,
+      "status": "BLOCKED",
+      "reason": "ModuleNotFoundError: No module named 'scuel'"
+    },
+    {
+      "id": "git-clone",
+      "exit": 128,
+      "status": "BLOCKED",
+      "reason": "Could not resolve host: github.com"
+    }
+  ]
+}
